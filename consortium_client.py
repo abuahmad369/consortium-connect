@@ -48,6 +48,9 @@ class ConsortiumError(Exception):
     def __init__(self, code: str, message: str, status: int):
         super().__init__(f"[{status}] {code}: {message}")
         self.code, self.status = code, status
-client = ConsortiumClient("https://<your-node-domain>", "cak_…")
-result = client.submit(extraction, transaction_id="erp-batch-7-line-42")
-print(result["transaction"]["status"])   # e.g. SUBMITTED_TO_CONSORTIUM
+
+
+if __name__ == "__main__":
+    client = ConsortiumClient("https://<your-node-domain>", "cak_…")
+    result = client.submit(extraction, transaction_id="erp-batch-7-line-42")
+    print(result["transaction"]["status"])   # e.g. SUBMITTED_TO_CONSORTIUM
